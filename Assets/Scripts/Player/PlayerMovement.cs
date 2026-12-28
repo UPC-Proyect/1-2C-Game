@@ -36,7 +36,6 @@ public class PlayerMovement : MonoBehaviour
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector3 direction = mousePos - transform.position;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            angle = fixAngle(angle);
             Quaternion rot = Quaternion.Euler(0f, 0f, angle - 90f);
             _facingPoint.transform.localRotation = rot;
             _facingPoint.transform.localPosition = Quaternion.Euler(0, 0, angle) * new Vector3(distanceFromPlayer, 0, 0);
@@ -80,30 +79,5 @@ public class PlayerMovement : MonoBehaviour
     //    yield return new WaitForSeconds(.5f);
     //    canMove = true;
     //}
-
-    // The animation will be only in 8 angles
-    private float fixAngle(float angle)
-    {
-        if (Mathf.Abs(angle) <= 22.5)
-        {
-            return 0f;
-        }
-        else if (Mathf.Abs(angle) <= 67.5)
-        {
-            return 45f * Mathf.Sign(angle);
-        }
-        else if (Mathf.Abs(angle) <= 112.5)
-        {
-            return 90f * Mathf.Sign(angle);
-        }
-        else if (Mathf.Abs(angle) <= 157.5)
-        {
-            return 135f * Mathf.Sign(angle);
-        }
-        else
-        {
-            return 180f;
-        }
-    }
 
 }
